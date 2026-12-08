@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Add Task &mdash; Task Manager{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h1>Add Task</h1>
+        <a href="{{ url_for('index') }}" class="btn btn-ghost">&larr; Back to tasks</a>
+    </div>
+
+    <form class="form-card" method="post" action="{{ url_for('add_task') }}">
+        <label>Title
+            <input type="text" name="title" value="{{ form.get('title', '') }}" required>
+        </label>
+
+        <label>Description
+            <textarea name="description" rows="3">{{ form.get('description', '') }}</textarea>
+        </label>
+
+        <div class="form-row">
+            <label>Due date
+                <input type="date" name="due_date" value="{{ form.get('due_date', '') }}" required>
+            </label>
+
+            <label>Category
+                <input type="text" name="category" placeholder="e.g. Study, Work, Personal"
+                       value="{{ form.get('category', '') }}">
+            </label>
+        </div>
+
+        <label class="checkbox-row">
+            <input type="checkbox" name="is_urgent" id="is_urgent"
+                   {{ "checked" if form.get('is_urgent') }}
+                   onclick="document.getElementById('priority-row').style.display = this.checked ? 'block' : 'none';">
+            Mark as urgent task
+        </label>
+
+        <div id="priority-row" class="form-row" style="display: {{ 'block' if form.get('is_urgent') else 'none' }};">
+            <label>Priority level
+                <select name="priority">
+                    <option value="1" {{ "selected" if form.get('priority') == '1' }}>1 &mdash; Highest</option>
+                    <option value="2" {{ "selected" if form.get('priority') == '2' or not form.get('priority') }}>2 &mdash; Medium</option>
+                    <option value="3" {{ "selected" if form.get('priority') == '3' }}>3 &mdash; Low</option>
+                </select>
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Task</button>
+    </form>
+{% endblock %}
