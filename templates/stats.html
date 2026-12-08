@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Statistics &mdash; Task Manager{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Statistics</h1></div>
+<div class="stats-grid">
+<div class="stat-card"><span class="stat-value">{{ total }}</span><span class="stat-label">Total tasks</span></div>
+<div class="stat-card"><span class="stat-value">{{ done }}</span><span class="stat-label">Completed</span></div>
+<div class="stat-card"><span class="stat-value">{{ pending }}</span><span class="stat-label">Pending</span></div>
+<div class="stat-card"><span class="stat-value">{{ urgent }}</span><span class="stat-label">Urgent</span></div>
+</div><h2 class="section-subhead">Categories</h2>
+{% if categories %}<div class="chip-row">{% for c in categories %}<span class="chip">{{ c }}</span>{% endfor %}</div>{% else %}<p>No categories yet.</p>{% endif %}
+{% endblock %}

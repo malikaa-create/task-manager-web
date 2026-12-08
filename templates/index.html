@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Tasks &mdash; Task Manager{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Tasks</h1><a href="{{ url_for('add_task') }}" class="btn btn-primary">+ Add Task</a></div>
+<form class="filter-bar" method="get" action="{{ url_for('index') }}">
+<input type="text" name="q" placeholder="Search by title or description..." value="{{ keyword }}">
+<select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {{ "selected" if c == category }}>{{ c }}</option>{% endfor %}</select>
+<select name="status"><option value="">All statuses</option><option value="pending" {{ "selected" if status == "pending" }}>Pending</option><option value="completed" {{ "selected" if status == "completed" }}>Completed</option></select>
+<button type="submit" class="btn btn-secondary">Filter</button>{% if keyword or category or status %}<a href="{{ url_for('index') }}" class="btn btn-ghost">Clear</a>{% endif %}
+</form>
+{% if tasks %}<div class="task-grid">{% for task in tasks %}
+<div class="task-card {{ 'is-done' if task.completed }} {{ 'is-urgent' if is_urgent(task) }}">
+<div class="task-card-head">{% if is_urgent(task) %}<span class="badge badge-urgent">P{{ task.priority_level }} URGENT</span>{% endif %}<span class="badge badge-category">{{ task.category }}</span>{% if task.completed %}<span class="badge badge-done">Done</span>{% endif %}</div>
+<h3 class="task-title">{{ task.title }}</h3><p class="task-desc">{{ task.description }}</p><p class="task-due">Due: {{ task.due_date }}</p>
+<div class="task-actions">{% if not task.completed %}<form method="post" action="{{ url_for('complete_task', task_id=task.id) }}"><button type="submit" class="btn btn-small btn-success">Complete</button></form>{% endif %}
+<a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-small btn-secondary">Edit</a>
+<form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?');"><button type="submit" class="btn btn-small btn-danger">Delete</button></form></div></div>
+{% endfor %}</div>{% else %}<div class="empty-state"><p>No tasks match your filters yet.</p></div>{% endif %}
+{% endblock %}

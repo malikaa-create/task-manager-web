@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Users &mdash; Task Manager{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Users</h1></div>
+<form class="form-card form-inline" method="post" action="{{ url_for('users') }}">
+<label>Name<input type="text" name="name" required></label>
+<label>User ID<input type="text" name="user_id" required></label>
+<button type="submit" class="btn btn-primary">Register User</button></form>
+{% if users %}<table class="data-table"><thead><tr><th>Name</th><th>User ID</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user.name }}</td><td>{{ user.user_id }}</td></tr>{% endfor %}</tbody></table>{% else %}<div class="empty-state"><p>No users registered yet.</p></div>{% endif %}
+{% endblock %}
